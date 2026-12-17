@@ -36,7 +36,9 @@ GitHub 仓库只收录站点运行文件；`_tools/`、`_qa/` 与 `预览/` 属�
 │  ├─ toggle/                 PixelToggle 组件打包与说明
 │  ├─ ink/                    墨汁转场的实现说明
 │  ├─ fonts/                  Noto Serif/Sans SC 子集 woff2（约 615KB）
-│  └─ img/                    logo / 占位图 / 图标（可同名替换）
+│  ├─ img/                    logo / 占位图 / 图标（可同名替换）
+│  ├─ img/space/              喜见山实拍（院子 / 茶室 / 檐下 / 门头）与视频封面
+│  └─ video/                  喜见山空间导览、夜色茶席短片（H.264 MP4）
 ├─ docs/                      框架说明 / 内容清单 / 公开资料核实
 ├─ _tools/                    字体子集、logo 处理、OG 图（含原图 src/）
 └─ _qa/                       截图与自检脚本（需要本机 Playwright）
@@ -74,3 +76,10 @@ GitHub 仓库只收录站点运行文件；`_tools/`、`_qa/` 与 `预览/` 属�
 ## 首页手风琴
 
 首页「茶山与原料」区展示五款代表茶的手风琴：桌面端悬停（或键盘聚焦）展开对应茶品，点击卡片打开详情，移动端横向滑动。原来的静态「冰岛五寨」示意图由手风琴替代，茶类标签与说明保留在下方。茶品顺序与短标签在 `assets/js/site.js` 的 `ORIGIN_FEATURED` 中，图片、名称和简介取自 `assets/js/site-data.js`。
+
+## 喜见山影像
+
+- 首页「影像与现场」：空间导览短片，65 秒，`assets/video/xijianshan-tour.mp4`；封面为 `assets/img/space/xijianshan-tour-poster.webp`。
+- 喜见山页「空间短片」：夜色茶席短片，14 秒，`assets/video/xijianshan-night.mp4`；封面为 `assets/img/space/xijianshan-night-poster.webp`。
+- 实拍图在 `assets/img/space/`：`yard-night.webp`（院子夜景）、`tea-room.webp`（茶室）、`eaves-rain.webp`（檐下听雨）、`entrance.webp`（门头）。
+- 视频为 1080p H.264，在各自页面点击播放后才开始加载；封面取自视频画面。
