@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <rect width="900" height="1200" fill="#0b120e"/>
+  <rect x="40" y="40" width="820" height="1120" fill="none" stroke="#7fb09e" stroke-opacity=".2"/>
+
+  <circle cx="700" cy="300" r="230" fill="#56b384" opacity=".07"/>
+  <path d="M0 820c150-40 260 16 400-20s260-30 380 6 90 20 120 10v384H0Z" fill="#132018"/>
+  <path d="M0 900c180-24 300 22 460-8s300-18 440 10v298H0Z" fill="#17261d"/>
+
+  <g font-family="Noto Serif SC, serif" fill="#e9ede4">
+    <text x="96" y="110" font-size="16" letter-spacing="8" fill="#7fb09e">雲理茶山 · 茶山记录</text>
+    <text x="86" y="640" font-size="400" letter-spacing="0" fill="#dfe8dc">雾</text>
+    <text x="96" y="720" font-size="30" letter-spacing="10" fill="rgba(233,237,228,.6)">坝歪 · 2026 春</text>
+  </g>
+  <text x="96" y="1058" font-family="Noto Sans SC, sans-serif" font-size="17" letter-spacing="4" fill="rgba(233,237,228,.7)">收茶记 03　海拔与树种资料待补</text>
+  <text x="836" y="1120" text-anchor="end" font-family="Noto Sans SC, sans-serif" font-size="11" letter-spacing="2" fill="rgba(233,237,228,.3)">海报位 · 待替换</text>
+</svg>

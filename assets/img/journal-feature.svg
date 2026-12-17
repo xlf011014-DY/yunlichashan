@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 550" width="880" height="550">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef1e9"/>
+      <stop offset=".55" stop-color="#e2e8dd"/>
+      <stop offset="1" stop-color="#d6dfd2"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f5f0" stop-opacity="0"/>
+      <stop offset="1" stop-color="#f4f5f0" stop-opacity=".85"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fbf6e6" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#fbf6e6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="880" height="550" fill="url(#sky)"/>
+  <circle cx="612" cy="150" r="150" fill="url(#sun)"/>
+
+  <path d="M0 330C90 300 150 316 236 280s150-62 244-38 176-16 260 8 110 20 140 12v288H0Z" fill="#c3d0c4" opacity=".75"/>
+  <path d="M0 378C104 340 168 368 258 334s142-46 226-20 208 0 268 26 92 12 128 4v206H0Z" fill="#a7b9aa" opacity=".8"/>
+  <path d="M0 432C112 398 190 424 280 396s128-34 208-8 214 6 272 30 88 6 120 0v132H0Z" fill="#8ba192" opacity=".85"/>
+  <path d="M0 490C126 458 208 486 314 462s150-24 232 0 210 8 264 24 60-2 70-6v70H0Z" fill="#6f8879"/>
+
+  <g opacity=".5">
+    <path d="M0 352h880v10H0z" fill="url(#mist)"/>
+    <path d="M0 412h880v12H0z" fill="url(#mist)"/>
+  </g>
+
+  <g font-family="Noto Serif SC, serif" fill="#121a16">
+    <text x="40" y="70" font-size="13" letter-spacing="5" opacity=".5">临沧 · 勐库 · 冰岛</text>
+    <text x="40" y="112" font-size="26" letter-spacing="4" opacity=".78">云雾、古茶树与南勐河</text>
+  </g>
+  <text x="840" y="522" text-anchor="end" font-family="Noto Sans SC, sans-serif" font-size="11" letter-spacing="2" fill="#121a16" opacity=".4">影像位 · 待替换</text>
+</svg>

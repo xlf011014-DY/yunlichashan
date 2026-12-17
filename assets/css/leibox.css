@@ -1,0 +1,386 @@
+/* ==========================================================================
+   LeiBox · Liquid Glass 组件适配（旧站）
+   --------------------------------------------------------------------------
+   来源与署名：
+   · 湖面波涛主题切换 / glass-button / glass-button-group /
+     glass-card / glass-dialog / glass-toast
+   · LeiBox https://ui.byunie.com
+   · 原 Liquid Glass 引擎与主题配色：Bilal Abdullah Gürşen
+     https://github.com/bilalgursen/liquid-glass（MIT）
+   · 主题配色取自 LeiBox theme-turn.ts 的 THEME_PALETTE；转场改为湖面波涛
+   这里是零依赖的静态站移植：保留交互、节奏与材质语言，不引入 React 运行时。
+   原许可证见 assets/leibox/LICENSE。
+   ========================================================================== */
+
+/* ---------------- GlassThemeToggle ---------------- */
+html:root .theme-toggle {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--ink);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease),
+    color 0.3s var(--ease), transform 0.22s var(--ease);
+}
+html:root .theme-toggle:hover {
+  background: var(--glass-bg-strong);
+  border-color: var(--line);
+  color: var(--ink);
+  transform: scale(1.06);
+}
+html:root .theme-toggle:active,
+html:root .theme-toggle.is-turning {
+  transform: scale(0.9);
+}
+html:root .theme-toggle svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ---------------- GlassButtonGroup（导航右侧胶囊组） ---------------- */
+html:root .lg-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+html:root .lg-group--nav .theme-toggle,
+html:root .lg-group--nav .nav__burger {
+  width: 40px;
+  height: 40px;
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: var(--ink);
+}
+html:root .lg-group--nav .theme-toggle:hover,
+html:root .lg-group--nav .nav__burger:hover {
+  background: var(--glass-bg-strong);
+  border-color: var(--line);
+  color: var(--ink);
+  transform: none;
+}
+html:root .lg-group--nav .nav__burger:hover span,
+html:root .lg-group--nav .nav__burger:hover span::before,
+html:root .lg-group--nav .nav__burger:hover span::after {
+  background: var(--ink);
+}
+html:root .lg-group--nav .nav__burger {
+  display: grid;
+}
+
+/* ---------------- PixelThemeToggle：导航里的紧凑像素日夜开关 ---------------- */
+.pixel-theme {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: 96px;
+  height: 48px;
+  cursor: pointer;
+}
+.pixel-theme__crop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 999px;
+  -webkit-mask-image: radial-gradient(ellipse 100% 100% at 50% 50%, #000 84%, transparent 100%);
+  mask-image: radial-gradient(ellipse 100% 100% at 50% 50%, #000 84%, transparent 100%);
+}
+.pixel-theme__stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 132px;
+  transform: translate(-50%, -50%);
+}
+.pixel-theme.is-focus {
+  border-radius: 999px;
+  outline: 2px solid #5d3609;
+  outline-offset: 2px;
+}
+html[data-theme="dark"] .pixel-theme.is-focus {
+  outline-color: #a8a8ff;
+}
+@media (max-width: 1180px) {
+  .pixel-theme {
+    width: 84px;
+  }
+  .pixel-theme__stage {
+    width: 116px;
+  }
+}
+
+/* ---------------- GlassButton：指针膨胀、按压与轻微拖拽 ---------------- */
+html:root .lg-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  translate: var(--lg-pull-x, 0px) var(--lg-pull-y, 0px);
+  transition: transform 0.22s var(--ease), translate 0.22s var(--ease),
+    box-shadow 0.28s var(--ease), background 0.3s var(--ease),
+    filter 0.25s var(--ease);
+}
+html:root .lg-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    80% 110% at var(--lg-mx, 50%) var(--lg-my, 0%),
+    rgba(255, 255, 255, 0.4),
+    transparent 58%
+  );
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+html:root .lg-button:hover::after {
+  opacity: 1;
+}
+html:root .lg-button:hover {
+  transform: scale(1.018);
+}
+html:root .lg-button:active,
+html:root .lg-button.is-pulling {
+  transform: scale(0.965);
+}
+
+/* ---------------- GlassCard：给已有玻璃卡加一层高光 ---------------- */
+html:root .lg-card {
+  position: relative;
+}
+html:root .lg-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    85% 75% at var(--mx, 50%) var(--my, 0%),
+    rgba(255, 255, 255, 0.14),
+    transparent 56%
+  );
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+html:root .lg-card:hover::after {
+  opacity: 1;
+}
+
+/* ---------------- GlassDialog ---------------- */
+html:root .modal__panel.lg-dialog {
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13);
+}
+html:root .lg-dialog .modal__close {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--ink);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: background 0.3s var(--ease), transform 0.2s var(--ease);
+}
+html:root .lg-dialog .modal__close:hover {
+  background: var(--glass-bg-strong);
+  color: var(--ink);
+  transform: scale(1.06);
+}
+
+/* ---------------- GlassToast ---------------- */
+html:root .toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-strong);
+  color: var(--ink);
+  -webkit-backdrop-filter: blur(26px) saturate(1.4);
+  backdrop-filter: blur(26px) saturate(1.4);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+}
+html:root .toast::before {
+  content: "✓";
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+html:root .toast.is-on {
+  transform: translate(-50%, 0);
+}
+
+/* ==========================================================================
+   湖面波涛：浪层从下方涌起 → 盖住画面时换主题 → 浪层向上退去
+   页面只做轻微起伏，不再向开关收拢
+   ========================================================================== */
+html.lg-sweeping main,
+html.lg-sweeping .footer {
+  transform-origin: 50% 100%;
+  transform: translate3d(0, 0.8vh, 0) scale(0.9995);
+  filter: brightness(0.97) saturate(0.985);
+  transition: transform 1.9s cubic-bezier(0.22, 0.61, 0.36, 1),
+    filter 0.8s var(--ease, ease);
+  will-change: transform, filter;
+  pointer-events: none;
+}
+html.lg-sweeping.lg-releasing main,
+html.lg-sweeping.lg-releasing .footer {
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: none;
+  transition-duration: 0.95s, 0.65s;
+}
+html.lg-instant *,
+html.lg-instant *::before,
+html.lg-instant *::after {
+  transition: none !important;
+}
+
+.lg-sweep {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.lg-lake__body {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 130vh;
+  height: 130dvh;
+  transform: translate3d(0, 100%, 0);
+  will-change: transform;
+}
+.lg-lake__wave {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 200%;
+  height: 100%;
+  will-change: transform;
+}
+.lg-lake__wave svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.lg-lake__wave--far {
+  animation: lgLakeDriftLeft 13s linear infinite;
+}
+.lg-lake__wave--mid {
+  animation: lgLakeDriftRight 9.5s linear infinite;
+}
+.lg-lake__wave--near {
+  animation: lgLakeDriftLeft 6.8s linear infinite;
+}
+@keyframes lgLakeDriftLeft {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes lgLakeDriftRight {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+.lg-lake__fill--far {
+  fill: var(--lg-c5, #765afd);
+  opacity: 0.5;
+}
+.lg-lake__fill--mid {
+  fill: var(--lg-c4, #b02fe6);
+  opacity: 0.72;
+}
+.lg-lake__foam {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.58);
+  stroke-width: 2.4;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.6;
+}
+
+/* ==========================================================================
+   墨汁主题转场（主路径）：透明 WebGL 画布画出墨迹，盖住页面时浅/深互换
+   ========================================================================== */
+.lg-ink {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  overflow: hidden;
+  pointer-events: auto;
+  background: transparent;
+  contain: strict;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.lg-ink__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.lg-sweeping main,
+  html.lg-sweeping .footer {
+    transform: none;
+    filter: none;
+  }
+  .lg-sweep {
+    display: none;
+  }
+  .lg-ink {
+    display: none;
+  }
+}
+
+/* 触屏不保留 hover 高亮 */
+@media (hover: none) {
+  html:root .lg-group--nav .theme-toggle:hover,
+  html:root .lg-group--nav .nav__burger:hover {
+    background: transparent;
+    border-color: transparent;
+    transform: none;
+    color: var(--ink);
+  }
+  html:root .lg-group--nav .nav__burger:hover span,
+  html:root .lg-group--nav .nav__burger:hover span::before,
+  html:root .lg-group--nav .nav__burger:hover span::after {
+    background: var(--ink);
+  }
+}

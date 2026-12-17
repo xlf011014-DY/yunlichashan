@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101a14"/>
+      <stop offset=".6" stop-color="#0b120e"/>
+      <stop offset="1" stop-color="#070c09"/>
+    </linearGradient>
+    <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d3327" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#101a14" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16281e" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#0b120e" stop-opacity=".3"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#7ec9a0" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#7ec9a0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="1120" cy="380" r="420" fill="url(#glow)"/>
+  <path d="M0 560c180-70 320-20 470-90s330-80 470-30 240 60 360 20 200-40 300-20v460H0Z" fill="url(#m1)"/>
+  <path d="M0 660c200-50 330 10 500-40s320-50 450-10 250 40 370 10 180-20 280 0v280H0Z" fill="url(#m2)"/>
+  <path d="M0 748c240-36 400 14 600-16s360-24 520 4 300 20 480 0v164H0Z" fill="#132018"/>
+
+  <g font-family="Noto Serif SC, serif" fill="#e9ede4">
+    <text x="96" y="150" font-size="18" letter-spacing="10" fill="#7fb09e">雲理茶山 · 品牌影像</text>
+    <text x="96" y="470" font-size="104" letter-spacing="6">从勐库的雾</text>
+    <text x="96" y="600" font-size="104" letter-spacing="6">到大理的院</text>
+    <text x="100" y="690" font-size="22" letter-spacing="6" fill="rgba(233,237,228,.55)">宣传片 · 90 秒 · 影像位待替换</text>
+  </g>
+  <g stroke="#7fb09e" stroke-opacity=".4">
+    <path d="M96 240h84"/>
+  </g>
+</svg>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 域名待替换
+Sitemap: https://yunlichashan.com/sitemap.xml

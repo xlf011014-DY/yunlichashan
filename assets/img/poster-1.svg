@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <defs>
+    <linearGradient id="p" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef0e6"/>
+      <stop offset="1" stop-color="#dfe5d8"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#p)"/>
+  <circle cx="450" cy="470" r="270" fill="none" stroke="#2c7350" stroke-opacity=".28" stroke-width="1.2"/>
+  <circle cx="450" cy="470" r="230" fill="none" stroke="#2c7350" stroke-opacity=".16" stroke-width="1"/>
+
+  <g font-family="Noto Serif SC, serif" fill="#121a16">
+    <text x="64" y="86" font-size="16" letter-spacing="7" fill="#2c7350">雲理茶山 · 喜见山</text>
+    <text x="64" y="470" font-size="150" letter-spacing="10">春茶</text>
+    <text x="64" y="620" font-size="150" letter-spacing="32">茶会</text>
+    <text x="66" y="720" font-size="26" letter-spacing="8" fill="#4c6153">一席 · 六人 · 三道茶</text>
+  </g>
+
+  <g font-family="Noto Sans SC, sans-serif" fill="#121a16">
+    <text x="64" y="1058" font-size="18" letter-spacing="4">2026.04.12　周日　14:00</text>
+    <text x="64" y="1096" font-size="15" letter-spacing="3" fill="#4c6153">大理 · 喜见山茶空间 · 老院天井</text>
+    <text x="836" y="1120" text-anchor="end" font-size="11" letter-spacing="2" fill="#7e9184">海报位 · 待替换</text>
+  </g>
+  <path d="M64 980h772" stroke="#121a16" stroke-opacity=".16"/>
+</svg>

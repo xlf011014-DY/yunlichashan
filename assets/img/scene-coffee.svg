@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <defs>
+    <linearGradient id="c" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efe4d2"/>
+      <stop offset="1" stop-color="#ddccb1"/>
+    </linearGradient>
+    <radialGradient id="gl" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff8e2" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#fff8e2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#c)"/>
+  <circle cx="470" cy="120" r="180" fill="url(#gl)"/>
+  <rect x="0" y="300" width="640" height="180" fill="#cbb998"/>
+  <path d="M0 300h640v5H0z" fill="#121a16" opacity=".14"/>
+  <g fill="#5c4c38" opacity=".5">
+    <ellipse cx="292" cy="352" rx="70" ry="10"/>
+    <path d="M250 300h84v6h-84z"/>
+    <path d="M262 306h60c0 26-8 44-30 44s-30-18-30-44Z"/>
+    <path d="M322 316c16 0 24 7 24 15s-9 14-24 13l-1-7c9 1 15 0 15-6s-6-8-14-8Z"/>
+    <ellipse cx="292" cy="306" rx="26" ry="4" fill="#8a7357"/>
+  </g>
+  <g fill="none" stroke="#9aa694" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round">
+    <path d="M282 288c7-9 7-16 0-23s-7-14 0-21"/>
+    <path d="M302 284c5-7 5-12 0-17"/>
+  </g>
+  <g fill="none" stroke="#121a16" stroke-opacity=".12">
+    <path d="M110 0v300M180 0v300"/>
+  </g>
+  <text x="24" y="34" font-family="Noto Sans SC, sans-serif" font-size="10" letter-spacing="2" fill="#121a16" opacity=".38">咖啡与茶点 · 影像位</text>
+</svg>

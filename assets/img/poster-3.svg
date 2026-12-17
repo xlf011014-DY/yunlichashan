@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <defs>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efe7d8"/>
+      <stop offset="1" stop-color="#e2d7c3"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#s)"/>
+
+  <!-- 老院拱门线稿 -->
+  <g fill="none" stroke="#2c7350" stroke-opacity=".5" stroke-width="1.4">
+    <path d="M270 900V560a180 180 0 0 1 360 0v340Z"/>
+    <path d="M270 900h360"/>
+    <path d="M300 900V570a150 150 0 0 1 300 0v330" stroke-opacity=".22"/>
+  </g>
+  <g stroke="#2c7350" stroke-opacity=".2">
+    <path d="M270 760h360M270 820h360"/>
+  </g>
+  <path d="M270 560c70-16 110 6 180-10s110-6 180 2" fill="none" stroke="#2c7350" stroke-opacity=".3"/>
+
+  <g font-family="Noto Serif SC, serif" fill="#121a16">
+    <text x="64" y="90" font-size="16" letter-spacing="7" fill="#2c7350">喜见山 · 大理</text>
+    <text x="64" y="250" font-size="132" letter-spacing="8">老院</text>
+    <text x="66" y="320" font-size="24" letter-spacing="6" fill="#4c6153">开门见山 坐下喝茶</text>
+  </g>
+  <g font-family="Noto Sans SC, sans-serif" fill="#121a16">
+    <text x="64" y="1090" font-size="15" letter-spacing="3" fill="#4c6153">院落改造 · 2026</text>
+    <text x="836" y="1120" text-anchor="end" font-size="11" letter-spacing="2" fill="#7e9184">海报位 · 待替换</text>
+  </g>
+</svg>

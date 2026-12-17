@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 域名待替换：把 yunlichashan.com 换成正式域名。 -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://yunlichashan.com/</loc><lastmod>2026-12-13</lastmod><priority>1.0</priority></url>
+  <url><loc>https://yunlichashan.com/story.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yunlichashan.com/tea.html</loc><lastmod>2026-12-13</lastmod><priority>0.9</priority></url>
+  <url><loc>https://yunlichashan.com/space.html</loc><lastmod>2026-12-13</lastmod><priority>0.9</priority></url>
+  <url><loc>https://yunlichashan.com/journal.html</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://yunlichashan.com/journal-bingdao-sweet.html</loc><lastmod>2026-10-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://yunlichashan.com/journal-shoucha.html</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://yunlichashan.com/about.html</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+</urlset>
