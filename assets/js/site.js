@@ -663,8 +663,16 @@
         v.controls = true;
         v.autoplay = true;
         v.setAttribute("playsinline", "");
+        var poster = frame.querySelector("img");
+        if (poster && poster.currentSrc) v.poster = poster.currentSrc;
         frame.innerHTML = "";
         frame.appendChild(v);
+        var started = v.play();
+        if (started && typeof started.catch === "function") {
+          started.catch(function () {
+            /* 慢网下若自动播放被拦截，原生控件仍可手动播放 */
+          });
+        }
         return;
       }
       showNote();
