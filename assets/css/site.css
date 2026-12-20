@@ -5706,10 +5706,20 @@ html[data-theme="light"] .page-head--photo {
 html:root .page-head--photo {
   background: linear-gradient(180deg, rgba(4, 10, 7, 0.36) 0%, rgba(4, 10, 7, 0.46) 50%, rgba(4, 10, 7, 0.72) 100%),
     linear-gradient(90deg, rgba(4, 10, 7, 0.34) 0%, rgba(4, 10, 7, 0.1) 55%, rgba(4, 10, 7, 0.26) 100%),
-    url("../img/space/courtyard-dusk.webp") center 52% / cover no-repeat;
+    url("../img/space/tea-courtyard.webp") center 70% / cover no-repeat;
   color: #f2ebdd;
 }
 html:root .page-head--photo .page-head__foot {
   border-top-color: rgba(242, 235, 221, 0.2);
   color: rgba(242, 235, 221, 0.68);
+}
+
+/* ---------------- 喜见山页：三列补充实拍 ---------------- */
+.frames--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 980px) {
+  .frames--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

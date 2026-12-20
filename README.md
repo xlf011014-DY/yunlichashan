@@ -81,5 +81,5 @@ GitHub 仓库只收录站点运行文件；`_tools/`、`_qa/` 与 `预览/` 属�
 
 - 首页「影像与现场」：空间导览短片，65 秒，`assets/video/xijianshan-tour.mp4`；封面为 `assets/img/space/xijianshan-tour-poster.webp`。
 - 喜见山页「空间短片」：夜色茶席短片，14 秒，`assets/video/xijianshan-night.mp4`；封面为 `assets/img/space/xijianshan-night-poster.webp`。
-- 实拍图在 `assets/img/space/`：`yard-night.webp`（院子夜景）、`tea-room.webp`（茶室）、`eaves-rain.webp`（檐下听雨）、`entrance.webp`（门头）、`courtyard-dusk.webp`（首页与喜见山页首屏背景）。
+- 实拍图在 `assets/img/space/`：`yard-night.webp`（院子夜景）、`tea-room.webp`（茶室）、`eaves-rain.webp`（檐下听雨）、`entrance.webp`（门头）、`courtyard-dusk.webp`（首页首屏背景）、`tea-courtyard.webp`（喜见山页首屏背景与茶席）、`arcade.webp`（拱廊）、`gate-detail.webp`（山门细部）。
 - 视频为 1080p H.264，在各自页面点击播放后才开始加载；封面取自视频画面。
