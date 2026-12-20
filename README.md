@@ -37,7 +37,7 @@ GitHub 仓库只收录站点运行文件；`_tools/`、`_qa/` 与 `预览/` 属�
 │  ├─ ink/                    墨汁转场的实现说明
 │  ├─ fonts/                  Noto Serif/Sans SC 子集 woff2（约 615KB）
 │  ├─ img/                    logo / 占位图 / 图标（可同名替换）
-│  ├─ img/space/              喜见山实拍（院子 / 茶室 / 檐下 / 门头）与视频封面
+│  ├─ img/space/              喜见山实拍（院子 / 茶室 / 檐下 / 门头）、首页首屏背景与视频封面
 │  └─ video/                  喜见山空间导览、夜色茶席短片（H.264 MP4）
 ├─ docs/                      框架说明 / 内容清单 / 公开资料核实
 ├─ _tools/                    字体子集、logo 处理、OG 图（含原图 src/）
@@ -81,5 +81,5 @@ GitHub 仓库只收录站点运行文件；`_tools/`、`_qa/` 与 `预览/` 属�
 
 - 首页「影像与现场」：空间导览短片，65 秒，`assets/video/xijianshan-tour.mp4`；封面为 `assets/img/space/xijianshan-tour-poster.webp`。
 - 喜见山页「空间短片」：夜色茶席短片，14 秒，`assets/video/xijianshan-night.mp4`；封面为 `assets/img/space/xijianshan-night-poster.webp`。
-- 实拍图在 `assets/img/space/`：`yard-night.webp`（院子夜景）、`tea-room.webp`（茶室）、`eaves-rain.webp`（檐下听雨）、`entrance.webp`（门头）。
+- 实拍图在 `assets/img/space/`：`yard-night.webp`（院子夜景）、`tea-room.webp`（茶室）、`eaves-rain.webp`（檐下听雨）、`entrance.webp`（门头）、`courtyard-dusk.webp`（首页与喜见山页首屏背景）。
 - 视频为 1080p H.264，在各自页面点击播放后才开始加载；封面取自视频画面。

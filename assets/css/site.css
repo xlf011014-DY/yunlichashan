@@ -5663,3 +5663,53 @@ html:root .mapbox--photo .mapbox__link:hover {
   color: #f7f3e9;
   border-color: #f7f3e9;
 }
+
+/* ---------------- 首页首屏：喜见山庭院实拍背景 ---------------- */
+html:root .hero--photo {
+  background: linear-gradient(180deg, rgba(4, 10, 7, 0.42) 0%, rgba(4, 10, 7, 0.5) 50%, rgba(4, 10, 7, 0.78) 100%),
+    linear-gradient(90deg, rgba(4, 10, 7, 0.28) 0%, rgba(4, 10, 7, 0.1) 55%, rgba(4, 10, 7, 0.28) 100%),
+    url("../img/space/courtyard-dusk.webp") center 42% / cover no-repeat;
+  color: #f2ebdd;
+}
+html[data-theme="light"] .hero--photo,
+html[data-theme="light"] .page-head--photo {
+  --ink: #f2ebdd;
+  --ink-2: #ccd5ca;
+  --ink-3: #a8b8ac;
+  --moss: #8fa294;
+  --sage: #64786b;
+  --mist: #0a1711;
+  --fog: #040b08;
+  --paper: #07130e;
+  --sand: #0a1912;
+  --sand-2: #10231a;
+  --ice: #8fd4c2;
+  --gold: #d3ae6b;
+  --jade: #70d9a9;
+  --jade-light: #a6efc5;
+  --accent: #e2c280;
+  --accent-ink: #171208;
+  --accent-soft: rgba(226, 194, 128, 0.12);
+  --accent-glow: rgba(226, 194, 128, 0.16);
+  --line: rgba(242, 235, 221, 0.14);
+  --line-soft: rgba(242, 235, 221, 0.07);
+  --line-light: rgba(242, 235, 221, 0.22);
+  --glass-bg: rgba(8, 26, 18, 0.54);
+  --glass-bg-strong: rgba(7, 21, 15, 0.78);
+  --glass-border: rgba(226, 194, 128, 0.16);
+  --glass-shadow: 0 34px 90px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  --glass-blur: blur(28px) saturate(1.35);
+  color: var(--ink);
+}
+
+/* ---------------- 喜见山页首屏：庭院实拍背景 ---------------- */
+html:root .page-head--photo {
+  background: linear-gradient(180deg, rgba(4, 10, 7, 0.36) 0%, rgba(4, 10, 7, 0.46) 50%, rgba(4, 10, 7, 0.72) 100%),
+    linear-gradient(90deg, rgba(4, 10, 7, 0.34) 0%, rgba(4, 10, 7, 0.1) 55%, rgba(4, 10, 7, 0.26) 100%),
+    url("../img/space/courtyard-dusk.webp") center 52% / cover no-repeat;
+  color: #f2ebdd;
+}
+html:root .page-head--photo .page-head__foot {
+  border-top-color: rgba(242, 235, 221, 0.2);
+  color: rgba(242, 235, 221, 0.68);
+}
