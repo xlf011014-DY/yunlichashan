@@ -20,6 +20,7 @@
     initOriginAccordion();
     initCopy();
     initVideo();
+    initGalleryLightbox();
     initFilters();
     ready();
   });
@@ -696,6 +697,92 @@
       });
       dlg.addEventListener("close", function () { dlg.remove(); });
     }
+  }
+
+  /* ---------------- 7b. 图集：点击查看大图 ---------------- */
+  function initGalleryLightbox() {
+    var images = Array.prototype.slice.call(document.querySelectorAll("#scenes .frame img"));
+    if (!images.length) return;
+    var captions = images.map(function (img) {
+      var figure = img.closest("figure");
+      var caption = figure ? figure.querySelector("figcaption") : null;
+      return caption ? caption.textContent.trim() : (img.getAttribute("alt") || "");
+    });
+    var lastFocus = null;
+    var active = 0;
+
+    var dlg = document.createElement("dialog");
+    dlg.className = "lightbox";
+    dlg.setAttribute("aria-label", "图片查看");
+    dlg.innerHTML =
+      '<div class="lightbox__stage">' +
+      '<button class="lightbox__btn lightbox__close" type="button" aria-label="关闭"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg></button>' +
+      '<button class="lightbox__btn lightbox__prev" type="button" aria-label="上一张"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12.5 3.5 6 10l6.5 6.5"/></svg></button>' +
+      '<img class="lightbox__img" alt="">' +
+      '<button class="lightbox__btn lightbox__next" type="button" aria-label="下一张"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7.5 3.5 14 10l-6.5 6.5"/></svg></button>' +
+      '<div class="lightbox__meta"><span class="lightbox__count"></span><p class="lightbox__caption"></p></div>' +
+      "</div>";
+    document.body.appendChild(dlg);
+
+    var imgEl = dlg.querySelector(".lightbox__img");
+    var captionEl = dlg.querySelector(".lightbox__caption");
+    var countEl = dlg.querySelector(".lightbox__count");
+    var closeBtn = dlg.querySelector(".lightbox__close");
+    var prevBtn = dlg.querySelector(".lightbox__prev");
+    var nextBtn = dlg.querySelector(".lightbox__next");
+    if (images.length < 2) dlg.classList.add("is-single");
+
+    function show(index) {
+      active = (index + images.length) % images.length;
+      var source = images[active];
+      imgEl.src = source.currentSrc || source.src;
+      imgEl.alt = source.getAttribute("alt") || "";
+      captionEl.textContent = captions[active];
+      countEl.textContent = (active + 1) + " / " + images.length;
+    }
+
+    function open(index) {
+      lastFocus = document.activeElement;
+      show(index);
+      if (!dlg.open) dlg.showModal();
+      document.documentElement.classList.add("is-locked");
+      closeBtn.focus();
+    }
+
+    images.forEach(function (img, i) {
+      img.classList.add("is-zoomable");
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-haspopup", "dialog");
+      img.setAttribute("aria-label", "查看大图：" + captions[i]);
+      img.addEventListener("click", function () { open(i); });
+      img.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open(i);
+        }
+      });
+    });
+
+    closeBtn.addEventListener("click", function () { dlg.close(); });
+    prevBtn.addEventListener("click", function () { show(active - 1); });
+    nextBtn.addEventListener("click", function () { show(active + 1); });
+    dlg.addEventListener("click", function (e) {
+      if (e.target === dlg || e.target.classList.contains("lightbox__stage")) dlg.close();
+    });
+    dlg.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        show(active - 1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        show(active + 1);
+      }
+    });
+    dlg.addEventListener("close", function () {
+      document.documentElement.classList.remove("is-locked");
+      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    });
   }
 
   /* ---------------- 8. 筛选 ---------------- */
