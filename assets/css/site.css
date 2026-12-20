@@ -5632,3 +5632,34 @@ html[data-theme="light"] .origin__contour {
     margin-left: auto;
   }
 }
+
+/* ---------------- 到店信息：门头实拍代替地图占位 ---------------- */
+.mapbox--photo {
+  display: block;
+}
+.mapbox--photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mapbox--photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 12, 8, 0) 58%, rgba(5, 12, 8, 0.62) 100%);
+  pointer-events: none;
+}
+html:root .mapbox--photo .mapbox__link {
+  z-index: 2;
+  right: 18px;
+  bottom: 16px;
+  color: #f7f3e9;
+  border-bottom-color: rgba(247, 243, 233, 0.5);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+}
+html:root .mapbox--photo .mapbox__link:hover {
+  color: #f7f3e9;
+  border-color: #f7f3e9;
+}
