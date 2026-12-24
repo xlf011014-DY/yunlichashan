@@ -657,6 +657,8 @@
     var btn = box.querySelector("[data-video-play]");
     var frame = box.querySelector(".video__frame");
     var src = box.getAttribute("data-video-src");
+    var srcSmall = box.getAttribute("data-video-src-mobile");
+    if (srcSmall && window.matchMedia("(max-width: 1024px)").matches) src = srcSmall;
     if (!btn || !frame) return;
     btn.addEventListener("click", function () {
       if (src) {
