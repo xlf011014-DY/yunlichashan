@@ -5978,3 +5978,144 @@ dialog.lightbox::backdrop {
     font-size: 13px;
   }
 }
+
+/* ==========================================================================
+   首页背景系统：连续纸底 + 章节过渡
+   ========================================================================== */
+body.page-home {
+  --home-canvas: var(--fog);
+  background: var(--home-canvas);
+}
+
+/* 简介 / 产品 / 手记 / 影像共用一张纸，去掉每节边缘各自起止的光斑 */
+html:root .page-home .intro,
+html:root .page-home .products,
+html:root .page-home .journal,
+html:root .page-home .media {
+  background: transparent !important;
+}
+
+/* 茶山与原料：深绿茶山章节；上下 6% 柔和过渡回纸底 */
+html:root .page-home .origin {
+  background:
+    radial-gradient(48% 36% at 84% 32%, rgba(47, 191, 143, 0.17), transparent 68%),
+    linear-gradient(180deg, var(--home-canvas) 0%, #081b12 6%, #081b12 94%, var(--home-canvas) 100%) !important;
+  color: #f2ebdd !important;
+}
+/* 浅色主题里这一章也保持深色，内容统一使用深色主题 token */
+html[data-theme="light"] .page-home .origin {
+  --ink: #f2ebdd;
+  --ink-2: #ccd5ca;
+  --ink-3: #a8b8ac;
+  --moss: #8fa294;
+  --sage: #64786b;
+  --fog: #040b08;
+  --paper: #07130e;
+  --sand: #0a1912;
+  --sand-2: #10231a;
+  --mist: #0a1711;
+  --mist-2: #0f2118;
+  --line: rgba(242, 235, 221, 0.14);
+  --line-soft: rgba(242, 235, 221, 0.07);
+  --line-light: rgba(242, 235, 221, 0.22);
+  --accent: #e2c280;
+  --accent-ink: #171208;
+  --accent-soft: rgba(226, 194, 128, 0.12);
+  --accent-glow: rgba(226, 194, 128, 0.16);
+  --jade: #70d9a9;
+  --jade-light: #a6efc5;
+  --ice: #8fd4c2;
+  --gold: #d3ae6b;
+  --rust: #d38a61;
+  --glass-bg: rgba(8, 26, 18, 0.54);
+  --glass-bg-strong: rgba(7, 21, 15, 0.78);
+  --glass-border: rgba(226, 194, 128, 0.16);
+  --glass-shadow: 0 34px 90px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  --glass-blur: blur(28px) saturate(1.35);
+}
+html[data-theme="light"] .page-home .origin__contour {
+  opacity: 0.55 !important;
+}
+html[data-theme="light"] .page-home .origin .link--light {
+  color: #f2ebdd !important;
+  border-bottom-color: rgba(242, 235, 221, 0.35) !important;
+}
+html[data-theme="light"] .page-home .origin .link--light:hover {
+  border-color: #f2ebdd !important;
+}
+
+/* 喜见山：暖砂纸章节；上下 8% 过渡回纸底 */
+html:root .page-home .space {
+  background:
+    radial-gradient(48% 40% at 84% 28%, var(--accent-glow), transparent 68%),
+    linear-gradient(180deg, var(--home-canvas) 0%, var(--sand) 8%, var(--sand) 92%, var(--home-canvas) 100%) !important;
+}
+html:root .page-home .space::before {
+  background: radial-gradient(ellipse 44% 38% at 76% 34%, rgba(255, 248, 230, 0.38), rgba(255, 248, 230, 0) 70%);
+}
+html[data-theme="dark"] .page-home .space::before {
+  background: radial-gradient(ellipse 44% 38% at 76% 34%, rgba(86, 179, 132, 0.14), rgba(86, 179, 132, 0) 70%);
+}
+
+/* 动态 / 联系：从纸底柔和落入暖雾色，再接深色页脚圆角块 */
+html:root .page-home .news {
+  background: linear-gradient(180deg, var(--home-canvas) 0%, var(--mist) 22%, var(--mist) 100%) !important;
+}
+
+/* 茶名滚动条：两种主题都用深绿，去掉深色主题里整条金色块的突兀感 */
+html:root .page-home .obs-ticker {
+  background: #174332 !important;
+  color: #f4efe2 !important;
+  border-color: rgba(242, 235, 221, 0.12) !important;
+}
+html[data-theme="dark"] .page-home .obs-ticker {
+  background: #123326 !important;
+  color: #f2ebdd !important;
+}
+
+/* ==========================================================================
+   字重系统
+   300 仅用于首屏展示；400 用于正文与主标题；500 用于标签 / 控件 / 强调 / 小标题
+   不再使用 600 / 700；中文变量字体下不使用合成加粗
+   ========================================================================== */
+html {
+  font-synthesis: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 400;
+}
+
+strong,
+b {
+  font-weight: 500;
+}
+
+.article-body strong {
+  font-weight: 500;
+}
+
+.acc__name,
+.acc__tab {
+  font-weight: 500;
+}
+
+.post-feature h3,
+.news__title,
+.tenet dt {
+  font-weight: 500;
+}
+
+.hero__eyebrow,
+.hero__scroll,
+.hero__motion,
+.space__info dt,
+.p-dialog__facts dt,
+.p-dialog__block span {
+  font-weight: 500;
+}
