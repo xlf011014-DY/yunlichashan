@@ -5677,8 +5677,6 @@ html:root .hero--photo {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  filter: blur(1.2px) saturate(0.94) brightness(0.9);
-  transform: scale(1.012);
   opacity: 0;
   pointer-events: none;
   background: #050d09;
@@ -5691,9 +5689,39 @@ html:root .hero--video .hero__fog {
   inset: 0;
   height: 100%;
   background:
-    linear-gradient(90deg, rgba(4, 10, 7, 0.97) 0%, rgba(4, 10, 7, 0.95) 46%, rgba(4, 10, 7, 0.72) 60%, rgba(4, 10, 7, 0.3) 78%, rgba(4, 10, 7, 0.38) 100%),
-    linear-gradient(180deg, rgba(4, 10, 7, 0.48) 0%, rgba(4, 10, 7, 0.12) 28%, rgba(4, 10, 7, 0.18) 55%, rgba(4, 10, 7, 0.92) 100%),
-    rgba(4, 10, 7, 0.14);
+    linear-gradient(90deg, rgba(4, 10, 7, 0.55) 0%, rgba(4, 10, 7, 0.36) 32%, rgba(4, 10, 7, 0.08) 58%, rgba(4, 10, 7, 0) 100%),
+    linear-gradient(180deg, rgba(4, 10, 7, 0.32) 0%, rgba(4, 10, 7, 0) 24%, rgba(4, 10, 7, 0) 56%, rgba(4, 10, 7, 0.62) 100%);
+}
+/* 首屏文字直接叠在视频上：透明底、轻遮罩、靠字重与文字阴影保证可读 */
+html:root .hero--video .hero__foot {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(242, 235, 221, 0.2) !important;
+  border-radius: 0 !important;
+  padding: 20px 0 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html:root .hero--video .hero__title {
+  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.58), 0 2px 3px rgba(0, 0, 0, 0.45);
+}
+html:root .hero--video .hero__desc {
+  color: #f8f2e4 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 2px 22px rgba(0, 0, 0, 0.78);
+}
+html:root .hero--video .hero__eyebrow,
+html:root .hero--video .hero__vertical {
+  color: #d9f8e7 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 2px 16px rgba(0, 0, 0, 0.65);
+}
+html:root .hero--video .hero__ctas .link {
+  color: #fff7e6 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 2px 16px rgba(0, 0, 0, 0.7);
+}
+html:root .hero--video .hero__scroll {
+  color: #edf5e9 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 2px 16px rgba(0, 0, 0, 0.7);
 }
 .hero__motion {
   position: absolute;
@@ -5741,15 +5769,13 @@ html:root .hero--video .hero__fog {
   display: none;
 }
 @media (max-width: 640px) {
-  .hero__video {
-    filter: blur(2.2px) saturate(0.92) brightness(0.84);
-    transform: scale(1.02);
-  }
   html:root .hero--video .hero__fog {
     background:
-      linear-gradient(180deg, rgba(4, 10, 7, 0.68) 0%, rgba(4, 10, 7, 0.62) 30%, rgba(4, 10, 7, 0.72) 55%, rgba(4, 10, 7, 0.96) 100%),
-      linear-gradient(90deg, rgba(4, 10, 7, 0.45) 0%, rgba(4, 10, 7, 0.22) 50%, rgba(4, 10, 7, 0.4) 100%),
-      rgba(4, 10, 7, 0.28);
+      linear-gradient(180deg, rgba(4, 10, 7, 0.42) 0%, rgba(4, 10, 7, 0.26) 28%, rgba(4, 10, 7, 0.2) 55%, rgba(4, 10, 7, 0.72) 100%),
+      linear-gradient(90deg, rgba(4, 10, 7, 0.38) 0%, rgba(4, 10, 7, 0.08) 50%, rgba(4, 10, 7, 0.28) 100%);
+  }
+  html:root .hero--video .hero__foot {
+    padding: 18px 0 0 !important;
   }
   .hero__motion {
     top: calc(var(--nav-h) + 14px);

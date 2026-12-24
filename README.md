@@ -79,7 +79,7 @@ GitHub 仓库只收录站点运行文件；`_tools/`、`_qa/` 与 `预览/` 属�
 
 ## 喜见山影像
 
-- 首页首屏背景：茶山纪录影像静音循环，桌面端用 `assets/video/home-hero-1080.mp4`（约 30.4MB），≤1024px 用 `home-hero-720.mp4`（约 14.3MB）；海报为 `assets/img/home-hero-poster.webp`。两个文件都带原声轨，首屏播放时强制静音；原始素材保留在本地 `_tools/src/home-hero-film-raw.mp4`（不发布）。右上角可暂停/播放；滚出首屏或切到后台自动暂停，回来续播；开启减少动态效果、省流模式或只有 2G 时只显示海报，不加载视频。编码参数见下方备注。
+- 首页首屏背景：茶山纪录影像静音循环，桌面端用 `assets/video/home-hero-1080.mp4`（约 30.4MB），≤1024px 用 `home-hero-720.mp4`（约 14.3MB）；海报为 `assets/img/home-hero-poster.webp`。两个文件都带原声轨，首屏播放时强制静音；原始素材保留在本地 `_tools/src/home-hero-film-raw.mp4`（不发布）。首屏文字直接叠在视频上，视频不做模糊；只保留轻渐变遮罩，底部文案区透明底，标题与正文用文字阴影保证可读。右上角可暂停/播放；滚出首屏或切到后台自动暂停，回来续播；开启减少动态效果、省流模式或只有 2G 时只显示海报，不加载视频。编码参数见下方备注。
 - 首页「影像与现场」：茶山纪录正片，2 分 11 秒，与首屏共用 `home-hero-1080.mp4` / `home-hero-720.mp4`；点击后原位播放并带原声，封面为 `assets/img/home-hero-poster.webp`。原 65 秒喜见山空间导览已归档到本地 `_tools/src/xijianshan-tour-65s.mp4`，不再发布。
 - 喜见山页「空间短片」：夜色茶席短片，14 秒，`assets/video/xijianshan-night.mp4`；封面为 `assets/img/space/xijianshan-night-poster.webp`。
 - 实拍图在 `assets/img/space/`：`yard-night.webp`（院子夜景）、`tea-room.webp`（茶室）、`eaves-rain.webp`（檐下听雨）、`entrance.webp`（门头）、`tea-courtyard.webp`（喜见山页首屏背景与茶席）、`arcade.webp`（拱廊）、`gate-detail.webp`（山门细部）；`courtyard-dusk.webp` 为旧版庭院首屏备用图。
