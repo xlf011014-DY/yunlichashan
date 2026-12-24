@@ -12,6 +12,7 @@
     initNav();
     initMenu();
     initTheme();
+    initHeroVideo();
     initContours();
     hydrate();
     initSocial();
@@ -697,6 +698,106 @@
       });
       dlg.addEventListener("close", function () { dlg.remove(); });
     }
+  }
+
+  /* ---------------- 7c. 首页首屏背景视频 ---------------- */
+  function initHeroVideo() {
+    var hero = document.querySelector("[data-hero-video]");
+    if (!hero) return;
+    var video = hero.querySelector(".hero__video");
+    var toggle = hero.querySelector("[data-hero-motion]");
+    if (!video) return;
+
+    var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    var lowData = connection && (connection.saveData || /(^|-)2g$/.test(connection.effectiveType || ""));
+    if (motion.matches || lowData) {
+      hero.classList.add("hero--still");
+      return;
+    }
+
+    var small = window.matchMedia("(max-width: 1024px)");
+    var src = small.matches ? video.getAttribute("data-src-mobile") : video.getAttribute("data-src-desktop");
+    if (!src) return;
+
+    video.muted = true;
+    video.loop = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    video.src = src;
+
+    var userPaused = false;
+    var inView = true;
+
+    function syncToggle() {
+      if (!toggle) return;
+      var paused = video.paused;
+      hero.classList.toggle("hero--paused", paused);
+      var label = toggle.querySelector("[data-hero-motion-label]");
+      if (label) label.textContent = paused ? "播放" : "暂停";
+      toggle.setAttribute("aria-label", paused ? "播放背景影像" : "暂停背景影像");
+    }
+
+    function play() {
+      var started = video.play();
+      if (started && typeof started.catch === "function") {
+        started.catch(function () {
+          /* 自动播放被拦截或网络失败时保留海报，并允许手动播放 */
+          hero.classList.add("hero--still");
+          hero.classList.add("hero--paused");
+          if (toggle) toggle.hidden = false;
+          syncToggle();
+        });
+      }
+    }
+
+    video.addEventListener("playing", function () {
+      hero.classList.add("is-video-playing");
+      hero.classList.remove("hero--still");
+      if (toggle) toggle.hidden = false;
+      syncToggle();
+    });
+    video.addEventListener("play", syncToggle);
+    video.addEventListener("pause", syncToggle);
+    video.addEventListener("error", function () {
+      hero.classList.add("hero--still");
+      hero.classList.remove("is-video-playing");
+      if (toggle) toggle.hidden = true;
+    });
+
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        if (video.paused) {
+          userPaused = false;
+          play();
+        } else {
+          userPaused = true;
+          video.pause();
+        }
+      });
+    }
+
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+        if (!inView) {
+          video.pause();
+        } else if (!userPaused && !document.hidden) {
+          play();
+        }
+      }, { threshold: 0.2 });
+      observer.observe(hero);
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        video.pause();
+      } else if (!userPaused && inView) {
+        play();
+      }
+    });
+
+    play();
   }
 
   /* ---------------- 7b. 图集：点击查看大图 ---------------- */

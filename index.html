@@ -80,7 +80,8 @@
 <main id="main">
 
 <!-- ============ 首屏 ============ -->
-<section class="hero hero--photo">
+<section class="hero hero--photo hero--video" data-hero-video>
+  <video class="hero__video" data-src-desktop="assets/video/home-hero-1080.mp4" data-src-mobile="assets/video/home-hero-720.mp4" poster="assets/img/home-hero-poster.webp" muted loop autoplay playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
   <div class="hero__fog"></div>
 
   <div class="hero__inner">
@@ -101,6 +102,12 @@
       <div class="hero__scroll hero__reveal"><i></i>向下</div>
     </div>
   </div>
+
+  <button class="hero__motion" type="button" data-hero-motion aria-label="暂停背景影像" hidden>
+    <svg class="hero__motion-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx="0.8"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="0.8"/></svg>
+    <svg class="hero__motion-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.7v8.6l7-4.3z"/></svg>
+    <span data-hero-motion-label>暂停</span>
+  </button>
 </section>
 
 <!-- ============ 品牌简介 ============ -->

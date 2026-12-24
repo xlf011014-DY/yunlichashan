@@ -36,9 +36,9 @@ GitHub 仓库只收录站点运行文件；`_tools/`、`_qa/` 与 `预览/` 属�
 │  ├─ toggle/                 PixelToggle 组件打包与说明
 │  ├─ ink/                    墨汁转场的实现说明
 │  ├─ fonts/                  Noto Serif/Sans SC 子集 woff2（约 615KB）
-│  ├─ img/                    logo / 占位图 / 图标（可同名替换）
-│  ├─ img/space/              喜见山实拍（院子 / 茶室 / 檐下 / 门头）、首页首屏背景与视频封面
-│  └─ video/                  喜见山空间导览、夜色茶席短片（H.264 MP4）
+│  ├─ img/                    logo / 占位图 / 图标；home-hero-poster.webp 是首页背景片海报
+│  ├─ img/space/              喜见山实拍（院子 / 茶室 / 檐下 / 门头 / 茶席 / 拱廊 / 山门）与视频封面
+│  └─ video/                  喜见山空间导览、夜色茶席短片、首页茶山背景片（H.264 MP4）
 ├─ docs/                      框架说明 / 内容清单 / 公开资料核实
 ├─ _tools/                    字体子集、logo 处理、OG 图（含原图 src/）
 └─ _qa/                       截图与自检脚本（需要本机 Playwright）
@@ -79,8 +79,18 @@ GitHub 仓库只收录站点运行文件；`_tools/`、`_qa/` 与 `预览/` 属�
 
 ## 喜见山影像
 
+- 首页首屏背景：茶山纪录影像静音循环，桌面端用 `assets/video/home-hero-1080.mp4`（约 28.6MB），≤760px 用 `home-hero-720.mp4`（约 12.5MB）；海报为 `assets/img/home-hero-poster.webp`。原始素材保留在本地 `_tools/src/home-hero-film-raw.mp4`（不发布）。右上角可暂停/播放；滚出首屏或切到后台自动暂停，回来续播；开启减少动态效果、省流模式或只有 2G 时只显示海报，不加载视频。编码参数见下方备注。
 - 首页「影像与现场」：空间导览短片，65 秒，`assets/video/xijianshan-tour.mp4`；封面为 `assets/img/space/xijianshan-tour-poster.webp`。
 - 喜见山页「空间短片」：夜色茶席短片，14 秒，`assets/video/xijianshan-night.mp4`；封面为 `assets/img/space/xijianshan-night-poster.webp`。
-- 实拍图在 `assets/img/space/`：`yard-night.webp`（院子夜景）、`tea-room.webp`（茶室）、`eaves-rain.webp`（檐下听雨）、`entrance.webp`（门头）、`courtyard-dusk.webp`（首页首屏背景）、`tea-courtyard.webp`（喜见山页首屏背景与茶席）、`arcade.webp`（拱廊）、`gate-detail.webp`（山门细部）。
+- 实拍图在 `assets/img/space/`：`yard-night.webp`（院子夜景）、`tea-room.webp`（茶室）、`eaves-rain.webp`（檐下听雨）、`entrance.webp`（门头）、`tea-courtyard.webp`（喜见山页首屏背景与茶席）、`arcade.webp`（拱廊）、`gate-detail.webp`（山门细部）；`courtyard-dusk.webp` 为旧版庭院首屏备用图。
 - 喜见山页「空间」图集里的图片支持点击放大，可用左右方向键或两侧按钮切换。
-- 视频为 1080p H.264，在各自页面点击播放后才开始加载；封面取自视频画面。
+- 空间导览与夜色茶席为 1080p H.264，点击播放后才开始加载；封面取自视频画面。
+
+首页背景片重新导出（先剪掉音轨、降到 25fps，再轻微降噪；720p 版把 scale 换成 `1280:720`、CRF 换成 37）：
+
+```bash
+ffmpeg -i _tools/src/home-hero-film-raw.mp4 \
+  -vf "hqdn3d=1.2:1.2:4:4,scale=1920:1080:flags=lanczos,fps=25,format=yuv420p" \
+  -c:v libx264 -preset slow -crf 36 -profile:v high -level 4.0 \
+  -movflags +faststart -an assets/video/home-hero-1080.mp4
+```
