@@ -7,14 +7,14 @@
 /* 字体子集：由 _tools/subset-fonts.py 生成。改完文案后重跑一次脚本。 */
 @font-face {
   font-family: "Noto Serif SC";
-  src: url("../fonts/noto-serif-sc.woff2") format("woff2");
+  src: url("../fonts/noto-serif-sc.woff2?v=20261226") format("woff2");
   font-weight: 200 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Noto Sans SC";
-  src: url("../fonts/noto-sans-sc.woff2") format("woff2");
+  src: url("../fonts/noto-sans-sc.woff2?v=20261226") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -6071,6 +6071,23 @@ html:root .page-home .obs-ticker {
 html[data-theme="dark"] .page-home .obs-ticker {
   background: #123326 !important;
   color: #f2ebdd !important;
+}
+
+/* 页脚最底部的落款水印 */
+.site-mark {
+  position: absolute;
+  right: clamp(16px, 2.4vw, 36px);
+  bottom: 7px;
+  z-index: 3;
+  font-family: var(--serif);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  color: rgba(242, 235, 221, 0.34);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 /* ==========================================================================
